@@ -93,6 +93,22 @@
 			"channel": "beta"
 		},
 		{
+			"id": "3dskinlayers",
+			"mod_id": "skinlayers3d",
+			"title": "3D Skin Layers",
+			"description": "Объёмный второй слой скина: шапки, рукава и куртки торчат над моделью, а не нарисованы плоско",
+			"kind": "required",
+			"requires": [
+				"fabric-api"
+			],
+			"download": {
+				"file": "skinlayers3d-fabric-1.11.4-mc26.3.jar",
+				"url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/gjM2TO0L/skinlayers3d-fabric-1.11.4-mc26.3.jar",
+				"sha1": "1eef5b7a4b931c236c117def1c6b867be0443116",
+				"size": 1892299
+			}
+		},
+		{
 			"id": "modmenu",
 			"mod_id": "modmenu",
 			"title": "Mod Menu",
