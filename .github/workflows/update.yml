@@ -1,0 +1,46 @@
+# раз в день ищет на модринте новые версии модов и шейдеров и открывает пулл реквест
+# игроки получают сборку из main, так что до слияния к ним ничего не уезжает
+name: Updates
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: updates
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Look for new versions
+        run: python3 tools/update.py --summary "$RUNNER_TEMP/summary.md"
+
+      # байты сверяем до пулл реквеста: реквесты от github-actions не запускают другие проверки
+      - name: Check downloads
+        run: python3 tools/update.py --check
+
+      - name: Pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet modpack.json; then
+            echo "everything is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C updates
+          git commit -am "Update mods and shader packs"
+          git push --force origin updates
+          if gh pr view updates --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit updates --body-file "$RUNNER_TEMP/summary.md"
+          else
+            gh pr create --head updates --title "Обновления модов и шейдеров" --body-file "$RUNNER_TEMP/summary.md"
+          fi

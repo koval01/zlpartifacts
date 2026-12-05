@@ -1,0 +1,14 @@
+# любая правка сборки руками: json читается, файлы скачиваются и совпадают с sha1
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/update.py --check
