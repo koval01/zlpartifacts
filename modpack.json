@@ -2,6 +2,7 @@
 	"game_version": "26.3",
 	"fabric_loader": "0.20.1",
 	"update_url": "https://raw.githubusercontent.com/koval01/zlpartifacts/main/modpack.json",
+	"streamer_words": "https://raw.githubusercontent.com/koval01/zlpartifacts/main/streamer-words.txt",
 	"mods": [
 		{
 			"id": "zlp-client",
